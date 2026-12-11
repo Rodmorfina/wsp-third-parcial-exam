@@ -1,0 +1,32 @@
+import { Button } from '../atoms/Button'
+
+interface CarouselSlide {
+  id: number
+  name: string
+  description: string
+}
+
+interface CarouselProps {
+  slides: CarouselSlide[]
+  onSelect: (id: number) => void
+}
+
+export function Carousel({ slides, onSelect }: CarouselProps) {
+  if (slides.length === 0) return null
+
+  return (
+    <section
+      tabIndex={slides.length > 1 ? 0 : undefined}
+      className="mb-8 flex snap-x snap-mandatory overflow-x-auto rounded-xl border border-stone-200 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+    >
+      {slides.map(({ id, name, description }) => (
+        <div key={id} className="grid w-full shrink-0 snap-start snap-always sm:grid-cols-2">
+          <div className="flex min-w-0 flex-col items-start justify-center gap-4 p-5 sm:p-8">
+            <h2 className="break-words text-2xl font-semibold">{name}</h2>
+            <h2 className="break-words text-2xl">{description}</h2>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
